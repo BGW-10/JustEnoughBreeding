@@ -7,12 +7,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -21,7 +23,11 @@ import org.joml.Vector4f;
 public class CommonUtils {
 
     public static String makeKey(EntityType<?> type, boolean input) {
-        return type.toString() + ":" + input;
+        return makeKey(type, input, null);
+    }
+
+    public static String makeKey(EntityType<?> type, boolean input, @Nullable CompoundTag nbt) {
+        return type.toString() + ":" + input + ":" + (nbt != null ? nbt : "null");
     }
 
     public static @NotNull Ingredient safe(Ingredient ing) {

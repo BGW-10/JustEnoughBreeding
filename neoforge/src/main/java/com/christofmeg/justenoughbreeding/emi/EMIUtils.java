@@ -218,7 +218,7 @@ public class EMIUtils {
                             currentLivingEntity = ClientUtils.doRendering(transformationRecipe.outputEntityType(), transformationRecipe.outputEntityNbt(), false);
                         }
                     } else {
-                        currentLivingEntity = ClientUtils.doRendering(entityType);
+                        currentLivingEntity = ClientUtils.doRendering(entityType, Utils.getEntityNbt(recipe, input), input);
                     }
                     LivingEntity livingEntity = Utils.getLivingEntity(currentLivingEntity, input, recipe);
                     if (livingEntity != null) {

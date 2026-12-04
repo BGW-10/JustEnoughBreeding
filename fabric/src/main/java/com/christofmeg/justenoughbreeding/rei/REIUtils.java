@@ -147,7 +147,7 @@ public class REIUtils {
                     currentLivingEntity = ClientUtils.doRendering(transformationRecipe.outputEntityType(), transformationRecipe.outputEntityNbt(), false);
                 }
             } else {
-                currentLivingEntity = ClientUtils.doRendering(entityType);
+                currentLivingEntity = ClientUtils.doRendering(entityType, Utils.getEntityNbt(recipe, input), input);
             }
 
             widgets.add(Widgets.withTranslate(Widgets.createDrawableWidget((graphics, mouseX, mouseY, v) -> {

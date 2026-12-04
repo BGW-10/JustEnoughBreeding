@@ -25,20 +25,8 @@ public class ClientUtils {
         Level level = Minecraft.getInstance().level;
         if (level == null) return null;
 
-        String key = CommonUtils.makeKey(entityType, input);
+        String key = CommonUtils.makeKey(entityType, input, nbt);
         LivingEntity cachedEntity = ENTITY_CACHE.get(key);
-
-        boolean nbtChanged = false;
-        if (cachedEntity != null) {
-            CompoundTag cachedNbt = new CompoundTag();
-            cachedEntity.saveWithoutId(cachedNbt);
-
-            if (nbt == null) {
-                nbtChanged = !cachedNbt.isEmpty();
-            } else {
-                nbtChanged = !nbt.equals(cachedNbt);
-            }
-        }
 
         long currentTime = System.currentTimeMillis();
         long lastTime = CREATION_TIMES.getOrDefault(key, 0L);
@@ -46,7 +34,7 @@ public class ClientUtils {
         boolean refreshAllowed = !JustEnoughBreeding.isModLoaded("entity_model_features") &&
                 !JustEnoughBreeding.isModLoaded("optifine");
 
-        if (cachedEntity == null || nbtChanged || (refreshAllowed && (currentTime - lastTime >= ENTITY_CREATION_INTERVAL))) {
+        if (cachedEntity == null || (refreshAllowed && (currentTime - lastTime >= ENTITY_CREATION_INTERVAL))) {
             cachedEntity = (LivingEntity) entityType.create(level);
             if (cachedEntity != null) {
                 if (nbt != null) {
@@ -56,6 +44,10 @@ public class ClientUtils {
             }
             ENTITY_CACHE.put(key, cachedEntity);
             CREATION_TIMES.put(key, currentTime);
+        }
+
+        if (cachedEntity != null) {
+            cachedEntity.tickCount = (int) level.getGameTime();
         }
 
         return cachedEntity;
